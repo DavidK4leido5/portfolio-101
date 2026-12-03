@@ -17,6 +17,12 @@ import { IntroSequence } from './IntroSequence'
 import { AmbientParticles } from './AmbientParticles'
 import { BrainTouchProbe } from './BrainTouch'
 import { CameraFraming, SceneDebugBridge } from './SceneDebugBridge'
+import { seedAmbientOrigins } from './ambientOrigins'
+import { spawnSignal } from './spawnSignal'
+
+// Sampled once, when this chunk loads. Kept out of shared.ts so the UI and the
+// audio engine can import the uniforms without the point cloud.
+seedAmbientOrigins()
 
 const tmpMouse = new Vector2()
 let frame = 0
@@ -29,6 +35,7 @@ function SceneUniforms() {
   useFrame(({ clock }) => {
     const t = clock.getElapsedTime()
     uniforms.uTime.value = t
+    spawnSignal.value = uniforms.uSpawn.value
     getAccent(t, uniforms.uAccent.value as Color)
     uniforms.uMouse.value.lerp(tmpMouse.set(mouse.x, mouse.y), 0.05)
     const s = useSceneStore.getState()

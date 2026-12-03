@@ -1,3 +1,14 @@
+/* Inter Tight 800, self-hosted. The hero and the section headings set in it,
+   and a round trip to Google Fonts was holding the first paint hostage. Latin
+   subset only, which covers the copy on the site. */
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('./fonts/inter-tight-800.woff2') format('woff2');
+}
+
 :root {
   /* Easing curves lifted from ownthepatch.co.uk: a long slow tail is what
      makes text arrive rather than snap */
@@ -4143,31 +4154,56 @@ html.has-cursor :is(input:not([type="range"]):not([type="checkbox"]):not([type="
   transform: none;
 }
 
+/* A ruled plate, not a pill: square corners, a hairline border, and one accent
+   square as the only colour. The press inverts it. */
 .loader-wake {
-  padding: 14px 26px;
-  font: 11px ui-monospace, Consolas, monospace;
-  letter-spacing: 0.3em;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 28px 14px;
+  font: 10px ui-monospace, Consolas, monospace;
+  letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: #fff;
-  background: color-mix(in srgb, var(--accent) 16%, rgba(5, 5, 10, 0.6));
-  border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent);
-  border-radius: 999px;
-  box-shadow: 0 0 32px color-mix(in srgb, var(--accent) 30%, transparent);
+  color: var(--cream);
+  background: transparent;
+  border: 1px solid rgba(235, 235, 255, 0.26);
+  border-radius: 2px;
   cursor: pointer;
-  animation: loader-wake 2.6s ease-in-out infinite;
-  transition: background-color 0.3s, box-shadow 0.3s;
+  transition:
+    color 0.3s var(--ease-soft),
+    background-color 0.3s var(--ease-soft),
+    border-color 0.3s var(--ease-soft);
 }
 
-.loader-wake:hover,
+.loader-wake::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  transition: background-color 0.3s var(--ease-soft);
+}
+
+.loader-wake span {
+  font-family: inherit;
+  letter-spacing: 0.2em;
+}
+
+.loader-wake:hover {
+  color: #05050a;
+  background: var(--cream);
+  border-color: var(--cream);
+}
+
+.loader-wake:hover::before {
+  background: #05050a;
+}
+
+/* The gate focuses the button when it opens, so keyboard focus must not change
+   the fill on a page nobody has touched yet. A ring says where you are. */
 .loader-wake:focus-visible {
-  background: color-mix(in srgb, var(--accent) 32%, rgba(5, 5, 10, 0.6));
-  box-shadow: 0 0 48px color-mix(in srgb, var(--accent) 50%, transparent);
-  outline: none;
-}
-
-@keyframes loader-wake {
-  0%, 100% { box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 22%, transparent); }
-  50% { box-shadow: 0 0 44px color-mix(in srgb, var(--accent) 48%, transparent); }
+  outline: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 4px;
 }
 
 .loader-note {
@@ -4195,10 +4231,6 @@ html.has-cursor :is(input:not([type="range"]):not([type="checkbox"]):not([type="
   color: rgba(245, 245, 255, 0.8);
   border-color: rgba(255, 255, 255, 0.4);
   outline: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .loader-wake { animation: none; }
 }
 
 /* The gate carries the sound choice while loading; the toggle waits */

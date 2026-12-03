@@ -25,7 +25,7 @@ Suggested layout:
 
 ```
 assets/
-  about.jpg      ← About sector portrait (square crop; rendered as a circle)
+  about.webp     ← About sector portrait (square, 300px; rendered as a circle)
   contact.jpg
   client-work/   ← cover, project, and experience screenshots (auto-loaded)
   testimonials/
@@ -110,13 +110,13 @@ Two lists, two sections, and they do not borrow from each other.
 | List | Section | Holds |
 |------|---------|-------|
 | `experience` | Experience | Jobs held: role, company, period, what the role did, plus its walkthrough chapter |
-| `projects` | Projects | Work outside those jobs, client or self-directed. Six entries today: Dalorro, Swiftcart, Aero, Formix, Nexora, TapUp |
+| `projects` | Projects | Work outside those jobs, client or self-directed. Nine entries today: Dalorro, Swiftcart, Aero, Formix, Nexora, TapUp, MIDI Controller, Sarah's Robot, Image Optimizer |
 
 Anything shipped *inside* a job (Palace, Revive, Volatility, Agentsly,
 Codebility) is an `experience` entry and gets its chapter in the Experience
 walkthrough. It is not also a project. `projects` is only for client work you
-never held a job for. A project row links straight to its live domain and
-shows no role or dates.
+never held a job for. A project row links straight to its live URL, or to the
+public repo when there is no live demo, and shows no role or dates.
 
 ### Role chapters (the scroll journey)
 
@@ -134,7 +134,7 @@ COMELEC stays an Experience row with no product story.
 
 ## Projects
 
-`projects` is the client work outside the roles. Each entry:
+`projects` is the work outside the roles. Each entry:
 
 | Field | Use |
 |-------|-----|
@@ -142,10 +142,11 @@ COMELEC stays an Experience row with no product story.
 | `title` | Project name |
 | `description` | Short blurb for the index row |
 | `skills` | String chips (e.g. `['React', 'Next.js']`) |
-| `domain` | Optional live client URL. Omit when the work is not public |
+| `domain` | Live URL, or the public repo when there is no live demo. Omit when neither exists |
 | `slug` | `client-work/` filename prefix, e.g. `tapup` |
 
-No repo links. Client repositories are private or company-owned, so a row links
-the live domain or nothing.
+Client repositories are private or company-owned, so a row links the live
+domain or nothing. Self-directed builds without a live demo link their public
+repo instead. Never link a private repo: visitors get a 404.
 
 `slug` is what attaches the screenshots.

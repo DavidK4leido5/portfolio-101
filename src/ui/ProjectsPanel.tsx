@@ -1,10 +1,11 @@
+import { useRef } from 'react'
 import { projects } from '../content/portfolio'
 import { clientWorkGroups } from '../content/clientWorks'
 import { useSoftFill } from './softFill'
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
-/** TapUp's accent. One project, so a per-project palette would be noise. */
+/** One accent for the whole index; a per-project palette would be noise. */
 const ACCENT = '#4da6ff'
 
 const shotBySlug = new Map(clientWorkGroups.map((g) => [g.key, g.shots]))
@@ -12,10 +13,13 @@ const shotBySlug = new Map(clientWorkGroups.map((g) => [g.key, g.shots]))
 type Row = (typeof projects)[number]
 
 function IndexRow({ p, i }: { p: Row; i: number }) {
-  // Softened so the screenshot's own copy does not read through the letters
-  const shot = useSoftFill(shotBySlug.get(p.slug)?.[0]?.src, ACCENT)
+  // Softened so the screenshot's own copy does not read through the letters,
+  // and only once the row is near the viewport
+  const rowRef = useRef<HTMLLIElement>(null)
+  const shot = useSoftFill(shotBySlug.get(p.slug)?.[0]?.src, ACCENT, rowRef)
   return (
     <li
+      ref={rowRef}
       className="project-index__row"
       data-reveal
       style={{ '--row-accent': ACCENT } as React.CSSProperties}

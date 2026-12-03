@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type RefObject } from 'react'
 
 /**
  * A screenshot softened for use inside letterforms: shrunk to a thumbnail,
@@ -86,14 +86,41 @@ function soften(src: string, accent: string): Promise<string> {
   return job
 }
 
-/** The softened URL for `src`, or undefined until it is ready (and on the server). */
-export function useSoftFill(src: string | undefined, accent = '#8b5cf6'): string | undefined {
+/**
+ * The softened URL for `src`, or undefined until it is ready (and on the server).
+ *
+ * Pass `target` to hold the work until that element is within 400px of the
+ * viewport. A list of rows otherwise decodes every screenshot at mount, which
+ * is most of its first load for nothing: the fills are only seen on hover.
+ */
+export function useSoftFill(
+  src: string | undefined,
+  accent = '#8b5cf6',
+  target?: RefObject<Element | null>,
+): string | undefined {
   const [url, setUrl] = useState<string>()
   useEffect(() => {
     if (!src) return
     let live = true
-    soften(src, accent).then((u) => { if (live) setUrl(u) }, () => {})
-    return () => { live = false }
-  }, [src, accent])
+    const start = () => {
+      soften(src, accent).then((u) => { if (live) setUrl(u) }, () => {})
+    }
+    const el = target?.current
+    // No element to watch (or no observer to watch it with): start as before
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      start()
+      return () => { live = false }
+    }
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return
+      io.disconnect()
+      start()
+    }, { rootMargin: '400px' })
+    io.observe(el)
+    return () => {
+      live = false
+      io.disconnect()
+    }
+  }, [src, accent, target])
   return url
 }

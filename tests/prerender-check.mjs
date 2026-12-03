@@ -38,6 +38,9 @@ const projects = [
   'Formix',
   'Nexora',
   'TapUp',
+  'MIDI Controller',
+  "Sarah's Robot",
+  'Image Optimizer',
 ]
 for (const p of projects) check(root.includes(`id="project-`) && text.includes(p), `project "${p}" is in the markup`)
 

@@ -9,7 +9,7 @@ import {
 } from '../lib/swarmEvents'
 import { UI_REVEAL, type RevealKind } from '../lib/uiEvents'
 import { audio } from './engine'
-import { uniforms } from '../scene/shared'
+import { spawnSignal } from '../scene/spawnSignal'
 
 /** Anything the interface ticks for. */
 const INTERACTIVE = 'a, button, [role="button"], input[type="range"], summary'
@@ -56,7 +56,7 @@ export function Soundscape() {
       assembled = true
       audio.assembleStart()
       const check = () => {
-        if (uniforms.uSpawn.value >= LAND_AT) {
+        if (spawnSignal.value >= LAND_AT) {
           audio.land()
           return
         }

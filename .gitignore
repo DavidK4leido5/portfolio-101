@@ -7,3 +7,4 @@ job-hunt/drafts/
 job-hunt/sent-log.json
 .ssr
 tests/audit
+scripts/.cache

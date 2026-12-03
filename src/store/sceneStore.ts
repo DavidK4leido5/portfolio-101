@@ -22,8 +22,14 @@ interface SceneState {
   traceProgress: number
   /** Index of the stage currently on screen, or null at the trace's home beat */
   traceStage: number | null
+  /** The scene chunk resolved. The canvas may still be compiling its first frame. */
+  sceneLoaded: boolean
+  /** WebGL or the scene chunk failed. The page continues without the stage. */
+  sceneFailed: boolean
   setTier: (t: Tier) => void
   setSceneReady: () => void
+  markSceneLoaded: () => void
+  failScene: () => void
   startIntro: () => void
   finishIntro: () => void
   setNodeCount: (n: number) => void
@@ -68,6 +74,8 @@ const tier = detectTier()
 export const useSceneStore = create<SceneState>((set, get) => ({
   loadPhase: 'loading',
   sceneReady: false,
+  sceneLoaded: false,
+  sceneFailed: false,
   qualityTier: tier,
   nodeCount: NODE_LIMITS[tier].default,
   scrollZone: 'hero',
@@ -76,6 +84,13 @@ export const useSceneStore = create<SceneState>((set, get) => ({
   traceStage: null,
   setTier: (t) => set({ qualityTier: t, nodeCount: clampNodes(get().nodeCount, t) }),
   setSceneReady: () => set({ sceneReady: true }),
+  markSceneLoaded: () => set({ sceneLoaded: true }),
+  /*
+   * No stage, no intro: the sections are already in the DOM and the loader is
+   * the only thing holding the page still. Clearing both lets a visitor without
+   * WebGL read the portfolio instead of watching a bar stall at 72%.
+   */
+  failScene: () => set({ sceneFailed: true, sceneReady: true, loadPhase: 'ready' }),
   startIntro: () => set({ loadPhase: 'intro' }),
   finishIntro: () => set({ loadPhase: 'ready' }),
   setNodeCount: (n) => set({ nodeCount: clampNodes(n, get().qualityTier) }),

@@ -58,7 +58,11 @@ Open [http://localhost:5173](http://localhost:5173).
 | `pnpm test` | Run Playwright smoke tests (starts against `localhost:5173` by default) |
 | `pnpm test:scene` | Check the brain pauses, unmounts, and remounts as the sections pass over it |
 | `pnpm test:reveal` | Check the scroll reveals fire: request trace, section spine, and the project walkthrough |
-| `pnpm bake:brain` | Regenerate the baked brain point cloud from `scripts/brain.obj` |
+| `pnpm test:bundle` | Fail if the scene (three, point clouds) creeps back into the entry chunk |
+| `pnpm bake:brain` | Bake the brain point cloud from `scripts/brain.obj` into `scripts/.cache/` |
+| `pnpm bake:shapes` | Bake the network and stack surfaces into `scripts/.cache/` |
+| `pnpm bake:pack` | Quantize the cached clouds into `src/data/clouds.bin` |
+| `pnpm bake:clouds` | Run all three bakes in order |
 
 ### Smoke tests
 

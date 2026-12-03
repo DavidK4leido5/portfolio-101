@@ -1,4 +1,4 @@
-import { brainHotspots } from './brainCloud'
+import { brainHotspots } from './brainHotspots'
 
 export const SECTION_IDS = ['about', 'experience', 'projects', 'skills', 'contact'] as const
 export type SectionId = (typeof SECTION_IDS)[number]

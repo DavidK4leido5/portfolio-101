@@ -13,8 +13,11 @@
     "test:scene": "node tests/scene-visibility-check.mjs",
     "test:reveal": "node tests/reveal-check.mjs",
     "test:prerender": "node tests/prerender-check.mjs",
+    "test:bundle": "node tests/bundle-budget.mjs",
     "bake:brain": "node scripts/bake-brain-cloud.mjs",
     "bake:shapes": "node scripts/bake-shapes.mjs",
+    "bake:pack": "node scripts/pack-clouds.mjs",
+    "bake:clouds": "node scripts/bake-brain-cloud.mjs && node scripts/bake-shapes.mjs && node scripts/pack-clouds.mjs",
     "bake:shots": "node scripts/bake-shots.mjs"
   },
   "devEngines": {

@@ -10,7 +10,7 @@ export type Project = {
   description: string;
   /** Tech / skill chips shown on the card */
   skills: string[];
-  /** Live client domain — omit when the work is not publicly reachable */
+  /** Live URL, or the public repo when there is no live demo — omit when neither exists */
   domain?: string;
   /** Matches the `client-work/` filename prefix, e.g. `revivepharmacy` */
   slug: string;
@@ -114,7 +114,7 @@ export const profile = {
     ] satisfies Stat[],
     image: {
       cdnUrl: "",
-      localPath: "/src/content/assets/about.png",
+      localPath: "/src/content/assets/about.webp",
       alt: "David Remus Tribugenia",
     } satisfies ImageSource,
   },
@@ -179,6 +179,33 @@ export const projects: Project[] = [
     skills: ["Next.js", "Firebase Auth", "Firestore", "Firebase Storage", "TypeScript"],
     domain: "https://www.tapup.tech/",
     slug: "tapup",
+  },
+  {
+    id: "midi-controller",
+    title: "MIDI Controller",
+    description:
+      "An ESP32-S3 MIDI controller: eight velocity pads, dual sliders, three pots, and eight preset banks, played over USB MIDI and edited from a web UI the firmware serves over WebSocket.",
+    skills: ["ESP32-S3", "C++", "Arduino", "USB MIDI", "WebSocket", "LittleFS"],
+    domain: "https://github.com/DavidK4leido5/midi-controller-esp32",
+    slug: "midi-controller",
+  },
+  {
+    id: "sarahs-robot",
+    title: "Sarah's Robot",
+    description:
+      "An offline face for Sarah's robot: ESP-WHO enroll and recognition on an ESP32-S3, a camera stream served over its own SoftAP, and a serial command panel. No cloud.",
+    skills: ["ESP32-S3", "ESP-IDF", "ESP-WHO", "Computer vision", "C++"],
+    domain: "https://github.com/DavidK4leido5/Sarah-s-Robot",
+    slug: "sarahs-robot",
+  },
+  {
+    id: "image-optimizer",
+    title: "Image Optimizer",
+    description:
+      "A small Cloudinary: presigned uploads, a worker that writes immutable resized variants to object storage, and a Cloudflare Worker caching delivery. Runs on free tiers.",
+    skills: [".NET 10", "C#", "Postgres", "Cloudflare Workers", "S3", "React"],
+    domain: "https://github.com/DavidK4leido5/Image-Optimizer",
+    slug: "image-optimizer",
   },
 ];
 
@@ -406,7 +433,7 @@ export const sectionCopy = {
   projects: {
     headline: "Projects",
     intro:
-      "Builds outside the roles below: two full-stack apps, three scroll-driven product pages, and a card platform.",
+      "Builds outside the roles below: two full-stack apps, three scroll-driven pages, two ESP32 devices, a card platform, and an image pipeline.",
   },
   experience: {
     headline: "Experience",

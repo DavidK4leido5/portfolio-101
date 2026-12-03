@@ -19,6 +19,87 @@
     <meta name="theme-color" content="#020204" />
     <meta name="color-scheme" content="dark" />
 
+    <!-- Boot shell. Inline, because it has to paint before the stylesheet and
+         the bundle: same frame as the React loader so the handoff shows nothing. -->
+    <style>
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(ellipse at 50% 40%, #0a0a18 0%, #020204 55%, #000 100%);
+      }
+      /* Mirrors .loader-core in global.css with literal values: the sheet may
+         still be in flight, so nothing here may depend on it */
+      #boot .loader-core {
+        width: min(420px, 88vw);
+        text-align: center;
+      }
+      #boot .loader-kicker,
+      #boot .loader-title,
+      #boot .loader-meta {
+        margin: 0;
+        font-family: ui-monospace, Consolas, monospace;
+      }
+      #boot .loader-kicker {
+        margin-bottom: 18px;
+        font-size: 10px;
+        letter-spacing: 0.45em;
+        text-transform: uppercase;
+        color: rgba(235, 235, 255, 0.35);
+      }
+      #boot .loader-title {
+        margin-bottom: 28px;
+        font-size: clamp(22px, 5vw, 34px);
+        font-weight: 500;
+        letter-spacing: 0.28em;
+        line-height: 1.35;
+        color: rgba(245, 245, 255, 0.92);
+        text-shadow: 0 0 40px rgba(151, 241, 247, 0.35);
+      }
+      #boot .loader-bar {
+        height: 2px;
+        margin-bottom: 14px;
+        border-radius: 1px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+      }
+      #boot .loader-bar-fill {
+        width: 34%;
+        height: 100%;
+        background: linear-gradient(90deg, #97f1f7, #fff);
+        box-shadow: 0 0 12px #97f1f7;
+        animation: boot-scan 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      }
+      @keyframes boot-scan {
+        from { transform: translateX(-100%); }
+        to { transform: translateX(295%); }
+      }
+      #boot .loader-meta {
+        font-size: 9px;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        color: rgba(235, 235, 255, 0.38);
+      }
+      /* Nothing scrolls under the splash. The class is the fallback for
+         browsers without :has; App.tsx removes both it and #boot on mount. */
+      html:has(#boot) { overflow: hidden; }
+      html.is-booting { overflow: hidden; }
+      @media (prefers-reduced-motion: reduce) {
+        #boot .loader-bar-fill {
+          width: 42%;
+          animation: none;
+        }
+      }
+    </style>
+    <noscript>
+      <style>
+        #boot { display: none; }
+        html:has(#boot), html.is-booting { overflow: visible; }
+      </style>
+    </noscript>
+
     <link rel="canonical" href="https://stackwithdavid.is-a.dev/" />
 
     <!-- Icons -->
@@ -50,10 +131,6 @@
     />
     <meta name="twitter:image" content="https://stackwithdavid.is-a.dev/og-image.jpg" />
     <meta name="twitter:image:alt" content="FULL STACK lettering cut out of a particle brain, with a Start a project button" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@800&display=swap" rel="stylesheet" />
 
     <script type="application/ld+json">
       {
@@ -96,7 +173,29 @@
     </script>
   </head>
   <body>
+    <div id="boot" aria-hidden="true">
+      <div class="loader-core">
+        <p class="loader-kicker">The Adaptive Mind</p>
+        <p class="loader-title">FULLSTACK ENGINEER</p>
+        <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+        <p class="loader-meta">Mapping surface nodes</p>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // The app takes the splash down on its first commit. If it never mounts,
+      // the splash would hold the viewport, so it quits after 15s. One timer.
+      (function () {
+        var boot = document.getElementById('boot')
+        if (!boot) return
+        document.documentElement.classList.add('is-booting')
+        setTimeout(function () {
+          if (window.__appMounted) return
+          boot.remove()
+          document.documentElement.classList.remove('is-booting')
+        }, 15000)
+      })()
+    </script>
   </body>
 </html>

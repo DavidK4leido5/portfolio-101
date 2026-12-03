@@ -3,7 +3,6 @@ import gsap from 'gsap'
 import { useSceneStore, beatOpacity, progressForBeat } from '../store/sceneStore'
 import { traceStages, traceOpening, TRACE_COUNT } from '../content/requestTrace'
 import { SECTION_IDS, sections } from '../data/sections'
-import { triggerSectorWave } from '../scene/nodeAnimator'
 import { scrollToBeat } from '../scroll/traceNav'
 import { announceReveal } from '../lib/uiEvents'
 
@@ -42,6 +41,7 @@ export function RequestTrace() {
   const zone = useSceneStore((s) => s.scrollZone)
   const progress = useSceneStore((s) => s.traceProgress)
   const stage = useSceneStore((s) => s.traceStage)
+  const sceneFailed = useSceneStore((s) => s.sceneFailed)
   const rootRef = useRef<HTMLDivElement>(null)
   const live = zone === 'trace' || zone === 'sections'
 
@@ -90,10 +90,14 @@ export function RequestTrace() {
 
   // Fire the lobe's shockwave as its stage lands, so the brain reacts to the copy
   useEffect(() => {
-    if (!live || stage == null) return
+    if (!live || stage == null || sceneFailed) return
     const beat = traceStages[stage]
-    if (beat) triggerSectorWave(hotspotIndex(beat.hotspot))
-  }, [live, stage])
+    if (!beat) return
+    const i = hotspotIndex(beat.hotspot)
+    // Loaded on demand: a static import would pull three.js into the entry.
+    // By the time a stage lands, the scene chunk is either loaded or failed.
+    void import('../scene/nodeAnimator').then((m) => m.triggerSectorWave(i))
+  }, [live, stage, sceneFailed])
 
   if (!live) return null
 

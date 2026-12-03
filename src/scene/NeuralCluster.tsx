@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react'
 import { AdditiveBlending, ShaderMaterial } from 'three'
-import { brainSortedSurface, networkSurface, stackSurface, SHAPE_SURFACE_COUNT } from '../data/shapeClouds'
+import { brainSortedSurface, networkSurface, stackSurface, SHAPE_SURFACE_COUNT } from '../data/clouds'
 import { sections } from '../data/sections'
 import { uniforms } from './shared'
 import { particleVert, particleFrag } from './shaders'

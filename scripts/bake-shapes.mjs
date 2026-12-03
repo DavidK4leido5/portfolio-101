@@ -10,14 +10,16 @@
  * Correspondence: every shape is sorted by spherical angle so slot i of each cloud
  * occupies the same angular rank — nodes travel to their nearest analogue when morphing.
  */
-import { readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { IcosahedronGeometry } from 'three'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
-const BRAIN_CLOUD = join(ROOT, 'src', 'data', 'brainCloud.ts')
-const OUT = join(ROOT, 'src', 'data', 'shapeClouds.ts')
+const CACHE = join(ROOT, 'scripts', '.cache')
+const BRAIN_CLOUD = join(CACHE, 'brainCloud.ts')
+// Intermediate only: pack-clouds.mjs quantizes it into src/data/clouds.bin
+const OUT = join(CACHE, 'shapeClouds.ts')
 const TARGET = 24000
 
 function gauss() {
@@ -273,6 +275,8 @@ function toFlat(points) {
   }
   return flat
 }
+
+mkdirSync(CACHE, { recursive: true })
 
 const brain = sphericalSort(readBrainSurface().slice(0, TARGET))
 const network = sphericalSort(buildNetwork(TARGET))

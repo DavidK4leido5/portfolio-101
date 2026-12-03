@@ -2,13 +2,15 @@
  * Bake anatomical brain OBJ → surface point cloud + lobe hotspots.
  * Source: sage repo brain.obj (CC BY 4.0, FrankJohansson / Sketchfab)
  */
-import { readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const OBJ = join(ROOT, 'scripts', 'brain.obj')
-const OUT = join(ROOT, 'src', 'data', 'brainCloud.ts')
+// Intermediate only: pack-clouds.mjs quantizes it into src/data/clouds.bin
+const CACHE = join(ROOT, 'scripts', '.cache')
+const OUT = join(CACHE, 'brainCloud.ts')
 const TARGET = 24000
 const SCALE = 6.8 // baked mesh extent; CLUSTER_SCALE in shared.ts adds display size
 
@@ -50,6 +52,8 @@ for (const f of faces) {
   const area = triArea(a, b, c)
   if (area > 0) { tris.push({ a, b, c, area }); totalArea += area }
 }
+
+mkdirSync(CACHE, { recursive: true })
 
 const raw = []
 for (let i = 0; i < TARGET; i++) {

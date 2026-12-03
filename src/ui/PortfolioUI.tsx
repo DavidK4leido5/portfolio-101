@@ -3,7 +3,6 @@ import { useSceneStore } from '../store/sceneStore'
 import { SECTION_IDS, sections } from '../data/sections'
 import { traceStages } from '../content/requestTrace'
 import { NODE_LIMITS } from '../lib/nodes'
-import { animateNodeCount } from '../scene/nodeAnimator'
 import { scrollToSection } from '../scroll/traceNav'
 import { contact, profile } from '../content/portfolio'
 import { SiteBrand } from './SiteBrand'
@@ -60,7 +59,9 @@ export function PortfolioUI() {
   const onNodesChange = useCallback((v: number) => {
     const n = Math.round(v)
     setNodeCount(n)
-    animateNodeCount(n)
+    // On first use only: the animator touches the scene's uniforms, and a
+    // static import would drag three.js back into the entry bundle.
+    void import('../scene/nodeAnimator').then((m) => m.animateNodeCount(n))
   }, [setNodeCount])
 
   const stageLabel = inTrace && traceStage != null ? traceStages[traceStage].title : null

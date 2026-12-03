@@ -122,16 +122,21 @@ const desktop = await browser.newPage({
 });
 watch(desktop);
 await desktop.goto(URL, { waitUntil: "domcontentloaded" });
-await desktop.waitForSelector("canvas", { timeout: 15000 });
 
 /*
  * The words must not be up while the cloud is still assembling — showing them
  * over a half-built brain gives away that the intro is still running. The
  * `intro` phase is the spawn timeline, and it is the whole of the assembly, so
  * the mark has to be absent for all of it and present once the phase is ready.
+ *
+ * Wait for the phase itself, not for the canvas. The stage is a lazy chunk, so
+ * the canvas element can exist seconds before its children have finished
+ * building; sampling right after it races the intro on a cold dev server.
  */
 await desktop
-  .waitForSelector('.ui[data-load-phase="intro"]', { timeout: T.ready })
+  // Twice the budget: on a cold dev server Vite transforms the scene chunk on
+  // first request, and a 60 s wait can expire just as the intro starts.
+  .waitForSelector('.ui[data-load-phase="intro"]', { timeout: T.ready * 2 })
   .catch(() => {});
 const duringAssembly = await desktop.evaluate(() => ({
   phase: document.querySelector(".ui")?.getAttribute("data-load-phase"),
@@ -156,6 +161,7 @@ await desktop.waitForSelector('.ui[data-scroll-zone="hero"]', {
 });
 await desktop.waitForTimeout(900);
 
+await desktop.waitForSelector("canvas", { timeout: 15000 });
 const glOk = await desktop.evaluate(() => {
   const c = document.querySelector("canvas");
   return !!c && c.width > 0 && c.height > 0;
