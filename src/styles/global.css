@@ -3089,48 +3089,61 @@ canvas { display: block; }
   transition: opacity 0.35s var(--ease-soft);
 }
 
+/* The same plate as the loader gate: square corners, a hairline border, one
+   accent square. It sits over moving points, so the plate keeps a thin dark
+   scrim the gate does not need. */
 .hero-cta__btn {
   appearance: none;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 15px 30px;
+  gap: 14px;
+  padding: 15px 28px 14px;
   font-family: ui-monospace, Consolas, monospace;
-  font-size: 11px;
-  letter-spacing: 0.26em;
+  font-size: 10px;
+  letter-spacing: 0.32em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: #f4f4fa;
-  border: 1px solid color-mix(in srgb, var(--accent) 55%, rgba(255, 255, 255, 0.2));
-  border-radius: 999px;
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--accent) 26%, rgba(6, 6, 14, 0.86)),
-      rgba(6, 6, 14, 0.9)
-    );
-  backdrop-filter: blur(10px);
-  box-shadow:
-    0 10px 34px rgba(0, 0, 0, 0.5),
-    0 0 32px color-mix(in srgb, var(--accent) 22%, transparent);
-  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s var(--ease-soft);
+  color: var(--cream);
+  background: rgba(2, 2, 4, 0.55);
+  border: 1px solid rgba(235, 235, 255, 0.26);
+  border-radius: 2px;
+  backdrop-filter: blur(6px);
+  transition:
+    color 0.3s var(--ease-soft),
+    background-color 0.3s var(--ease-soft),
+    border-color 0.3s var(--ease-soft);
 }
 
-.hero-cta__btn:hover,
+.hero-cta__btn::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 5px;
+  height: 5px;
+  background: var(--accent);
+  transition: background-color 0.3s var(--ease-soft);
+}
+
+.hero-cta__btn:hover {
+  color: #05050a;
+  background: var(--cream);
+  border-color: var(--cream);
+}
+
+.hero-cta__btn:hover::before {
+  background: #05050a;
+}
+
 .hero-cta__btn:focus-visible {
-  outline: none;
-  transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--accent) 85%, #fff);
-  box-shadow:
-    0 14px 40px rgba(0, 0, 0, 0.55),
-    0 0 46px color-mix(in srgb, var(--accent) 40%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: 4px;
 }
 
 .hero-cta__arrow {
-  font-family: 'Segoe UI', system-ui, sans-serif;
-  font-size: 13px;
-  color: color-mix(in srgb, var(--accent) 70%, #fff);
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: inherit;
 }
 
 .hero-cta__note {
@@ -3149,9 +3162,8 @@ canvas { display: block; }
   }
 
   .hero-cta__btn {
-    padding: 14px 24px;
-    font-size: 10px;
-    letter-spacing: 0.18em;
+    padding: 14px 22px 13px;
+    letter-spacing: 0.24em;
   }
 
   /*
